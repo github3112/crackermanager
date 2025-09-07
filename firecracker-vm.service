@@ -1,0 +1,16 @@
+[Unit]
+Description=Firecracker MicroVM
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/start-firecracker-vm.sh
+Restart=always
+RestartSec=5
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

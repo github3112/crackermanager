@@ -1,0 +1,17 @@
+[Unit]
+Description=Firecracker MicroVM %i
+After=network.target
+Wants=network-online.target
+
+[Service]
+# VM directory: /var/lib/firecracker/%i
+WorkingDirectory=/var/lib/firecracker/%i
+
+# ExecStart will call script inside VM dir
+ExecStart=/usr/local/bin/start-firecracker-vm.sh %i
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
